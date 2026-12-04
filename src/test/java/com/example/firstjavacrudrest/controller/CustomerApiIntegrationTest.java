@@ -12,6 +12,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.hamcrest.Matchers.aMapWithSize;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -129,13 +130,15 @@ class CustomerApiIntegrationTest {
     }
 
     @Test
-    void returnsStatisticsWithDynamicCustomerCountAndPartnerPlaceholder() throws Exception {
+    void returnsStatisticsWithDynamicCustomerCountAndContributorId() throws Exception {
         customerRepository.save(new Customer("Taylor", "Jones", "taylor@example.com"));
+        customerRepository.save(new Customer("Morgan", "Lee", "morgan@example.com"));
 
         mockMvc.perform(get("/api/customers/statistics"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalCustomers").value(1))
-                .andExpect(jsonPath("$.contributorStudentId").value("PARTNER_STUDENT_ID"));
+                .andExpect(jsonPath("$", aMapWithSize(2)))
+                .andExpect(jsonPath("$.totalCustomers").value(2))
+                .andExpect(jsonPath("$.contributorStudentId").value("73588"));
     }
 
     private String customerJson(String firstName, String lastName, String email) throws Exception {
