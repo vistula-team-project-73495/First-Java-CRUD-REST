@@ -132,9 +132,9 @@ Suggested Pull Request workflow:
 5. After review and required checks pass, an authorized collaborator merges the PR.
 6. Record the real merged PR links below; do not fill them until the PRs actually exist.
 
-**Merged partner Pull Request link 1:** `[ADD MERGED PR LINK HERE]`
+**Merged partner Pull Request link 1:** `https://github.com/vistula-team-project-73495/First-Java-CRUD-REST/pull/1?utm_source=chatgpt.com`
 
-**Merged partner Pull Request link 2:** `[ADD MERGED PR LINK HERE]`
+**Merged partner Pull Request link 2:** `https://github.com/DaniyarTolubaev/First-Java-CRUD-REST/pull/1?utm_source=chatgpt.com`
 
 ## Project layout
 
